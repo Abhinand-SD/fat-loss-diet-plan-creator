@@ -1,7 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
+import GroceryList from './GroceryList';
 
 const DietPlan = ({ planData, onReset }) => {
-    const { calories, water, schedule, totalDaily } = planData;
+    const { calories, water, weekSchedule } = planData;
+    const [selectedDayIndex, setSelectedDayIndex] = useState(0);
+
+    const currentDay = weekSchedule[selectedDayIndex];
 
     return (
         <div className="diet-plan fade-in">
@@ -10,7 +14,7 @@ const DietPlan = ({ planData, onReset }) => {
                 <div className="stats-grid">
                     <div className="stat-card">
                         <span className="stat-value">{calories}</span>
-                        <span className="stat-label">Daily Calories</span>
+                        <span className="stat-label">Daily Target</span>
                     </div>
                     <div className="stat-card">
                         <span className="stat-value">{water}L</span>
@@ -19,56 +23,76 @@ const DietPlan = ({ planData, onReset }) => {
                 </div>
             </div>
 
-            <div className="meal-plan-container">
-                <h3>Today's Kerala Menu</h3>
-                <p className="subtitle">Repeat or rotate similar calorie items for the week</p>
+            <div className="day-tabs">
+                {weekSchedule.map((day, index) => (
+                    <button
+                        key={index}
+                        className={`day-tab ${index === selectedDayIndex ? 'active' : ''}`}
+                        onClick={() => setSelectedDayIndex(index)}
+                    >
+                        {day.day.substring(0, 3)}
+                    </button>
+                ))}
+            </div>
 
-                <div className="meal-card">
-                    <div className="meal-header">
-                        <h4>Breakfast</h4>
-                        <span className="meal-cals">{schedule.breakfast.calories} kcal</span>
-                    </div>
-                    <div className="meal-content">
-                        <div className="meal-name">{schedule.breakfast.name}</div>
-                        <span className={`tag ${schedule.breakfast.type}`}>{schedule.breakfast.quality}</span>
+            <div className="plan-content-grid">
+                <div className="meal-plan-section">
+                    <div className="meal-plan-container">
+                        <h3>{currentDay.day}'s Menu</h3>
+                        <p className="subtitle">Kerala Style Fat Loss Meals</p>
+
+                        <div className="meal-card">
+                            <div className="meal-header">
+                                <h4>Breakfast</h4>
+                                <span className="meal-cals">{currentDay.breakfast.calories} kcal</span>
+                            </div>
+                            <div className="meal-content">
+                                <div className="meal-name">{currentDay.breakfast.name}</div>
+                                <span className={`tag ${currentDay.breakfast.type}`}>{currentDay.breakfast.quality}</span>
+                            </div>
+                        </div>
+
+                        <div className="meal-card">
+                            <div className="meal-header">
+                                <h4>Lunch</h4>
+                                <span className="meal-cals">{currentDay.lunch.calories} kcal</span>
+                            </div>
+                            <div className="meal-content">
+                                <div className="meal-name">{currentDay.lunch.name}</div>
+                                <span className={`tag ${currentDay.lunch.type}`}>{currentDay.lunch.quality}</span>
+                            </div>
+                        </div>
+
+                        <div className="meal-card">
+                            <div className="meal-header">
+                                <h4>Dinner</h4>
+                                <span className="meal-cals">{currentDay.dinner.calories} kcal</span>
+                            </div>
+                            <div className="meal-content">
+                                <div className="meal-name">{currentDay.dinner.name}</div>
+                                <span className={`tag ${currentDay.dinner.type}`}>{currentDay.dinner.quality}</span>
+                            </div>
+                        </div>
+
+                        <div className="meal-card">
+                            <div className="meal-header">
+                                <h4>Snack</h4>
+                                <span className="meal-cals">{currentDay.snack.calories} kcal</span>
+                            </div>
+                            <div className="meal-content">
+                                <div className="meal-name">{currentDay.snack.name}</div>
+                                <span className={`tag ${currentDay.snack.type}`}>{currentDay.snack.quality}</span>
+                            </div>
+                        </div>
+
+                        <div className="total-check">
+                            Day Total: <strong>{currentDay.totalCalories} kcal</strong> (Target: {calories})
+                        </div>
                     </div>
                 </div>
 
-                <div className="meal-card">
-                    <div className="meal-header">
-                        <h4>Lunch</h4>
-                        <span className="meal-cals">{schedule.lunch.calories} kcal</span>
-                    </div>
-                    <div className="meal-content">
-                        <div className="meal-name">{schedule.lunch.name}</div>
-                        <span className={`tag ${schedule.lunch.type}`}>{schedule.lunch.quality}</span>
-                    </div>
-                </div>
-
-                <div className="meal-card">
-                    <div className="meal-header">
-                        <h4>Dinner</h4>
-                        <span className="meal-cals">{schedule.dinner.calories} kcal</span>
-                    </div>
-                    <div className="meal-content">
-                        <div className="meal-name">{schedule.dinner.name}</div>
-                        <span className={`tag ${schedule.dinner.type}`}>{schedule.dinner.quality}</span>
-                    </div>
-                </div>
-
-                <div className="meal-card">
-                    <div className="meal-header">
-                        <h4>Snack</h4>
-                        <span className="meal-cals">{schedule.snack.calories} kcal</span>
-                    </div>
-                    <div className="meal-content">
-                        <div className="meal-name">{schedule.snack.name}</div>
-                        <span className={`tag ${schedule.snack.type}`}>{schedule.snack.quality}</span>
-                    </div>
-                </div>
-
-                <div className="total-check">
-                    Menu Total: <strong>{totalDaily} kcal</strong> (Target: {calories})
+                <div className="grocery-section">
+                    <GroceryList weekSchedule={weekSchedule} />
                 </div>
             </div>
 

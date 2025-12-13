@@ -102,7 +102,7 @@ const Form = ({ onGenerate }) => {
             </div>
 
             <button type="submit" className="submit-btn">
-                Generate Plan
+                Generate Plan 🚀
             </button>
         </form>
     );

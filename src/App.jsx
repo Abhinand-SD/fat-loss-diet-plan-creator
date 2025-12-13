@@ -2,7 +2,7 @@ import { useState } from 'react';
 import Form from './components/Form';
 import DietPlan from './components/DietPlan';
 import { calculateBMR, calculateTDEE, calculateTargetCalories, calculateWaterIntake } from './utils/calculator';
-import { generateDailyPlan } from './utils/keralaDietData';
+import { generateWeeklyPlan } from './utils/keralaDietData';
 
 function App() {
   const [result, setResult] = useState(null);
@@ -13,19 +13,18 @@ function App() {
     const targetCalories = calculateTargetCalories(tdee, data.goalSpeed);
     const water = calculateWaterIntake(parseFloat(data.weight));
 
-    // Generate menu
-    const dailyPlan = generateDailyPlan(targetCalories, data.foodPreference);
+    // Generate menu for the week
+    const weeklyPlan = generateWeeklyPlan(targetCalories, data.foodPreference);
 
     setResult({
       calories: targetCalories,
       water: water,
-      schedule: dailyPlan,
-      totalDaily: dailyPlan.totalCalories
+      weekSchedule: weeklyPlan
     });
   };
 
   return (
-    <div className="app-container">
+    <div className={`app-container ${result ? 'plan-view' : ''}`}>
       <header className="app-header">
         <h1>Fat Loss Diet Creator</h1>
         <p>Simple • Kerala Style • Effective</p>

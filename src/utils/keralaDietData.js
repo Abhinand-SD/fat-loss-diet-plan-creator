@@ -1,39 +1,36 @@
 export const keralaDietData = {
     breakfast: [
-        { name: "Puttu & Kadala Curry", calories: 350, type: "veg", quality: "Balanced" },
-        { name: "Appam & Vegetable Stew", calories: 300, type: "veg", quality: "Light" },
-        { name: "Idli & Sambar", calories: 250, type: "veg", quality: "Low Calorie" },
-        { name: "Dosa & Coconut Chutney", calories: 350, type: "veg", quality: "Tasty" },
-        { name: "Oats Upma with Veggies", calories: 300, type: "veg", quality: "High Fiber" },
-        { name: "Appam & Egg Roast", calories: 400, type: "non-veg", quality: "High Protein" },
-        { name: "Bread Omelette (Kerala Style)", calories: 350, type: "non-veg", quality: "Quick" }
+        { name: "Puttu & Kadala Curry", calories: 350, type: "veg", quality: "Balanced", ingredients: ["Rice Flour", "Coconut", "Black Chickpeas", "Onion", "Spices"] },
+        { name: "Appam & Vegetable Stew", calories: 300, type: "veg", quality: "Light", ingredients: ["Rice Flour", "Coconut Milk", "Carrot", "Potato", "Beans"] },
+        { name: "Idli & Sambar", calories: 250, type: "veg", quality: "Low Calorie", ingredients: ["Rice", "Urad Dal", "Toor Dal", "Drumstick", "Vegetables"] },
+        { name: "Dosa & Coconut Chutney", calories: 350, type: "veg", quality: "Tasty", ingredients: ["Rice", "Urad Dal", "Coconut", "Green Chilli"] },
+        { name: "Oats Upma with Veggies", calories: 300, type: "veg", quality: "High Fiber", ingredients: ["Oats", "Carrot", "Beans", "Onion"] },
+        { name: "Appam & Egg Roast", calories: 400, type: "non-veg", quality: "High Protein", ingredients: ["Rice Flour", "Coconut Milk", "Eggs", "Onion", "Tomato"] },
+        { name: "Bread Omelette (Kerala Style)", calories: 350, type: "non-veg", quality: "Quick", ingredients: ["Bread", "Eggs", "Onion", "Green Chilli"] }
     ],
     lunch: [
-        { name: "Kerala Red Rice, Thoran & Sambar", calories: 450, type: "veg", quality: "Balanced" },
-        { name: "Rice, Avial & Pulissery", calories: 500, type: "veg", quality: "Traditional" },
-        { name: "Rice, Moru Curry & Mezhukkupuratti", calories: 450, type: "veg", quality: "Simple" },
-        { name: "Rice, Fish Curry (Meen Curry) & Cucumber Kichadi", calories: 500, type: "non-veg", quality: "High Protein" },
-        { name: "Rice, Chicken Roast (Dry) & Salad", calories: 550, type: "non-veg", quality: "High Protein" }
+        { name: "Kerala Red Rice, Thoran & Sambar", calories: 450, type: "veg", quality: "Balanced", ingredients: ["Kerala Matta Rice", "Cabbage/Beans", "Coconut", "Toor Dal", "Vegetables"] },
+        { name: "Rice, Avial & Pulissery", calories: 500, type: "veg", quality: "Traditional", ingredients: ["Rice", "Mixed Vegetables", "Coconut", "Curd", "Cucumber"] },
+        { name: "Rice, Moru Curry & Mezhukkupuratti", calories: 450, type: "veg", quality: "Simple", ingredients: ["Rice", "Curd", "Banana/Beans", "Spices"] },
+        { name: "Rice, Fish Curry (Meen Curry) & Cucumber Kichadi", calories: 500, type: "non-veg", quality: "High Protein", ingredients: ["Rice", "Fish (Sardine/Mackerel)", "Kudampuli", "Coconut", "Cucumber"] },
+        { name: "Rice, Chicken Roast (Dry) & Salad", calories: 550, type: "non-veg", quality: "High Protein", ingredients: ["Rice", "Chicken", "Onion", "Spices", "Cucumber", "Tomato"] }
     ],
     dinner: [
-        { name: "Wheat Chapathi & Mixed Veg Curry", calories: 350, type: "veg", quality: "Light" },
-        { name: "Ragi Dosa & Chutney", calories: 300, type: "veg", quality: "High Fiber" },
-        { name: "Kanji (Rice Porridge) & Payar", calories: 300, type: "veg", quality: "Easy Digest" },
-        { name: "Wheat Chapathi & Grilled Chicken", calories: 400, type: "non-veg", quality: "High Protein" },
-        { name: "Salad with Boiled Eggs", calories: 300, type: "non-veg", quality: "Low Carb" }
+        { name: "Wheat Chapathi & Mixed Veg Curry", calories: 350, type: "veg", quality: "Light", ingredients: ["Wheat Flour", "Carrot", "Potato", "Green Peas", "Coconut Milk"] },
+        { name: "Ragi Dosa & Chutney", calories: 300, type: "veg", quality: "High Fiber", ingredients: ["Ragi Flour", "Rice Flour", "Coconut", "Red Chilli"] },
+        { name: "Kanji (Rice Porridge) & Payar", calories: 300, type: "veg", quality: "Easy Digest", ingredients: ["Rice", "Green Gram", "Coconut"] },
+        { name: "Wheat Chapathi & Grilled Chicken", calories: 400, type: "non-veg", quality: "High Protein", ingredients: ["Wheat Flour", "Chicken", "Pepper", "Lemon"] },
+        { name: "Salad with Boiled Eggs", calories: 300, type: "non-veg", quality: "Low Carb", ingredients: ["Lettuce/Spinach", "Cucumber", "Tomato", "Eggs", "Olive Oil"] }
     ],
     snacks: [
-        { name: "Black Coffee/Tea (No Sugar)", calories: 5, type: "all", quality: "Zero Cal" },
-        { name: "Nuts (Almonds/Walnuts)", calories: 150, type: "all", quality: "Healthy Fats" },
-        { name: "Buttermilk (Sambharam)", calories: 50, type: "all", quality: "Probiotic" },
-        { name: "Fruit Salad", calories: 100, type: "all", quality: "Vitamins" }
+        { name: "Black Coffee/Tea (No Sugar)", calories: 5, type: "all", quality: "Zero Cal", ingredients: ["Coffee/Tea Powder", "Water"] },
+        { name: "Nuts (Almonds/Walnuts)", calories: 150, type: "all", quality: "Healthy Fats", ingredients: ["Almonds", "Walnuts"] },
+        { name: "Buttermilk (Sambharam)", calories: 50, type: "all", quality: "Probiotic", ingredients: ["Curd", "Ginger", "Green Chilli", "Curry Leaves"] },
+        { name: "Fruit Salad", calories: 100, type: "all", quality: "Vitamins", ingredients: ["Banana", "Papaya", "Apple"] }
     ]
 };
 
-export const generateDailyPlan = (targetCalories, foodPreference) => {
-    // Simple logic to distribute calories roughly:
-    // Breakfast: 25%, Lunch: 35%, Dinner: 25%, Snacks: 15%
-
+export const generateWeeklyPlan = (targetCalories, foodPreference) => {
     const filterItems = (items) => {
         if (foodPreference === 'non-veg') return items;
         return items.filter(item => item.type === 'veg' || item.type === 'all');
@@ -46,24 +43,25 @@ export const generateDailyPlan = (targetCalories, foodPreference) => {
     const dinnerItems = filterItems(keralaDietData.dinner);
     const snackItems = filterItems(keralaDietData.snacks);
 
-    const breakfast = getRandom(bfItems);
-    const lunch = getRandom(lunchItems);
-    const dinner = getRandom(dinnerItems);
-    const snack = getRandom(snackItems);
+    const weekPlan = [];
+    const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
-    const total = breakfast.calories + lunch.calories + dinner.calories + snack.calories;
+    for (let i = 0; i < 7; i++) {
+        const breakfast = getRandom(bfItems);
+        const lunch = getRandom(lunchItems);
+        const dinner = getRandom(dinnerItems);
+        const snack = getRandom(snackItems);
+        const total = breakfast.calories + lunch.calories + dinner.calories + snack.calories;
 
-    // This is a simplified generator. 
-    // For a real app, we'd try to match the target sum more closely.
-    // Here we just pick a menu and let the user see the approx total.
-    // We can scale portions if needed, but for simplicity, we just list the items
-    // and show the total of the selected menu vs target.
+        weekPlan.push({
+            day: days[i],
+            breakfast,
+            lunch,
+            dinner,
+            snack,
+            totalCalories: total
+        });
+    }
 
-    return {
-        breakfast,
-        lunch,
-        dinner,
-        snack,
-        totalCalories: total
-    };
+    return weekPlan;
 };
